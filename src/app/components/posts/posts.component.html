@@ -1,0 +1,34 @@
+<div>
+  <h3>Posts desde JSONPlaceholder</h3>
+
+  <button (click)="loadPosts()">Cargar Posts</button>
+  <button (click)="loadLimitedPosts()">Cargar {{ displayLimit() }} Posts</button>
+  <button (click)="clearPosts()">Limpiar</button>
+
+  <p>Límite: 
+    <button (click)="changeLimit(5)">5</button>
+    <button (click)="changeLimit(10)">10</button>
+    <button (click)="changeLimit(20)">20</button>
+  </p>
+
+  <p><strong>Total posts:</strong> {{ postsService.postsCount() }}</p>
+
+  @if (postsService.loading()) {
+    <p>Cargando...</p>
+  }
+
+  @if (postsService.error()) {
+    <p style="color: red;">{{ postsService.error() }}</p>
+  }
+
+  @if (postsService.posts().length > 0 && !postsService.loading()) {
+    <ul>
+      @for (post of postsService.posts(); track post.id) {
+        <li>
+          <strong>{{ post.id }}. {{ post.title }}</strong>
+          <p>{{ post.body }}</p>
+        </li>
+      }
+    </ul>
+  }
+</div>

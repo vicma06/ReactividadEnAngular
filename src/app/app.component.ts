@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { PostsComponent } from './components/posts/posts.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [PostsComponent],
+  template: `<app-posts></app-posts>`,
+  styles: [`:host { display: block; padding: 8px; }`]
 })
 export class AppComponent {
-  title = 'ReactividadEnAngular';
+  // Componente mínimo que solo muestra el componente hijo
 }

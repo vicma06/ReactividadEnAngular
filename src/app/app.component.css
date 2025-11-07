@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #dd0031;
+}
+
+nav {
+  margin: 20px 0;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #0066cc;
+}
+
+nav a.active {
+  font-weight: bold;
+  color: #dd0031;
+}
+
+hr {
+  margin: 40px 0;
+  border: 1px solid #ddd;
+}
